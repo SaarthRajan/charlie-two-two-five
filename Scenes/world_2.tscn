@@ -1,0 +1,83 @@
+[gd_scene load_steps=3 format=3 uid="uid://mhna5v5k6adj"]
+
+[ext_resource type="Script" uid="uid://bpthf4y1citrt" path="res://Scripts/world_2.gd" id="1_fb5os"]
+[ext_resource type="Texture2D" uid="uid://bncuoc1isymhi" path="res://Assets/Puzzle/time-bomb.png" id="2_ar73u"]
+
+[node name="World2" type="Node2D"]
+script = ExtResource("1_fb5os")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.11764706, 0.09019608, 0.24705882, 1)
+
+[node name="Reference" type="Sprite2D" parent="."]
+position = Vector2(578, 298)
+scale = Vector2(0.20312503, 0.20312503)
+texture = ExtResource("2_ar73u")
+
+[node name="PuzzleBoard" type="Node2D" parent="."]
+position = Vector2(120, 0)
+
+[node name="0" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(80, 80)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+
+[node name="1" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(192, 80)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 1
+
+[node name="2" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(304, 80)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 2
+
+[node name="3" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(80, 192.00002)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 3
+
+[node name="4" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(192, 192)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 4
+
+[node name="5" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(304, 192.00002)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 5
+
+[node name="6" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(80, 304)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 6
+
+[node name="7" type="Sprite2D" parent="PuzzleBoard"]
+position = Vector2(192, 304)
+scale = Vector2(0.45999992, 0.45999992)
+texture = ExtResource("2_ar73u")
+hframes = 3
+vframes = 3
+frame = 7

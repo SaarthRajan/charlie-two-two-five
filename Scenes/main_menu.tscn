@@ -1,0 +1,141 @@
+[gd_scene load_steps=7 format=3 uid="uid://q81615wfgxjm"]
+
+[ext_resource type="Texture2D" uid="uid://wxi6gtqlf8ih" path="res://Assets/Cutscenes/subwaytrain.png" id="1_28flt"]
+[ext_resource type="Script" uid="uid://tdon04mv1qqo" path="res://Scripts/main_menu.gd" id="1_n45e2"]
+[ext_resource type="Theme" uid="uid://cy577ftybajto" path="res://Themes/heading.tres" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://bcngnuinb7qqo" path="res://Assets/GUI/GUI.png" id="4_opfnp"]
+[ext_resource type="FontFile" uid="uid://c168e2sqmjdt5" path="res://Assets/Fonts/Pixelify_Sans/PixelifySans-Regular.ttf" id="5_cp0ys"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhxw7"]
+atlas = ExtResource("4_opfnp")
+region = Rect2(159.15132, 159.27678, 113.831436, 33.652542)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n45e2")
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_28flt")
+centered = false
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.26666668)
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 52.0
+offset_right = 610.0
+offset_bottom = 165.0
+theme = ExtResource("2_48xlc")
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+text = "[center]CHARLIE
+TWO-TWO-FIVE[/center]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 155.0
+offset_right = 392.0
+offset_bottom = 344.0
+theme_override_constants/separation = 6
+
+[node name="PlayButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_yhxw7")
+
+[node name="Label" type="Label" parent="VBoxContainer/PlayButton"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 2.0
+offset_right = 85.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.89411765, 0.92156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("5_cp0ys")
+theme_override_font_sizes/font_size = 24
+text = "PLAY"
+
+[node name="AboutButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_yhxw7")
+
+[node name="Label" type="Label" parent="VBoxContainer/AboutButton"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 2.0
+offset_right = 95.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.89411765, 0.92156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("5_cp0ys")
+theme_override_font_sizes/font_size = 24
+text = "ABOUT"
+
+[node name="ControlsButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_yhxw7")
+
+[node name="Label" type="Label" parent="VBoxContainer/ControlsButton"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 115.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.89411765, 0.92156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("5_cp0ys")
+theme_override_font_sizes/font_size = 23
+text = "CONTROLS"
+
+[node name="SettingsButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_yhxw7")
+
+[node name="Label" type="Label" parent="VBoxContainer/SettingsButton"]
+layout_mode = 0
+offset_left = 4.0
+offset_right = 111.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.89411765, 0.92156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("5_cp0ys")
+theme_override_font_sizes/font_size = 24
+text = "SETTINGS"
+
+[node name="ExitButton" type="TextureButton" parent="VBoxContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_yhxw7")
+
+[node name="Label" type="Label" parent="VBoxContainer/ExitButton"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 1.0
+offset_right = 85.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(0.89411765, 0.92156863, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("5_cp0ys")
+theme_override_font_sizes/font_size = 24
+text = "EXIT"
+
+[connection signal="button_up" from="VBoxContainer/PlayButton" to="." method="_on_play_button_button_up"]
+[connection signal="mouse_entered" from="VBoxContainer/PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/PlayButton" to="." method="_on_play_button_mouse_exited"]
+[connection signal="button_up" from="VBoxContainer/AboutButton" to="." method="_on_about_button_button_up"]
+[connection signal="mouse_entered" from="VBoxContainer/AboutButton" to="." method="_on_about_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/AboutButton" to="." method="_on_about_button_mouse_exited"]
+[connection signal="button_up" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_button_up"]
+[connection signal="mouse_entered" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_mouse_exited"]
+[connection signal="button_up" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_up"]
+[connection signal="mouse_entered" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_mouse_exited"]
+[connection signal="button_up" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_button_up"]
+[connection signal="mouse_entered" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_mouse_exited"]

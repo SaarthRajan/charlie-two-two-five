@@ -1,0 +1,9 @@
+~ blank
+do play_animation("blank")
+[b]BEEP ... BEEP ... BEEP ... BEEP[/b]
+=> timer
+
+~ timer
+do play_animation("timer")
+Cop: Ahh, Shit!
+=> END

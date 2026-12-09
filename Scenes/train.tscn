@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://co3evpstrkt8w"]
+
+[ext_resource type="Script" uid="uid://bl0riab4snm7o" path="res://Scripts/train.gd" id="1_nxpru"]
+[ext_resource type="Texture2D" uid="uid://d0fkm1n78ikof" path="res://Assets/Trains/trains.png" id="1_pkyfe"]
+[ext_resource type="Resource" uid="uid://d6aparorilwp" path="res://Dialogues/world1.dialogue" id="2_0hk28"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nxpru"]
+atlas = ExtResource("1_pkyfe")
+region = Rect2(1.4502525, 107.8416, 125.85449, 18.014221)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hk28"]
+atlas = ExtResource("1_pkyfe")
+region = Rect2(-0.22138977, 108.62625, 65.19434, 17.769135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mcim7"]
+size = Vector2(256.5, 16)
+
+[node name="Train" type="Area2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_nxpru")
+dialogue_resource = ExtResource("2_0hk28")
+
+[node name="sprites" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="sprites"]
+position = Vector2(95.5, 0)
+texture = SubResource("AtlasTexture_nxpru")
+
+[node name="Sprite2D2" type="Sprite2D" parent="sprites"]
+position = Vector2(0.5, 0)
+texture = SubResource("AtlasTexture_0hk28")
+
+[node name="Sprite2D3" type="Sprite2D" parent="sprites"]
+position = Vector2(-64.5, 0)
+texture = SubResource("AtlasTexture_0hk28")
+
+[node name="Sprite2D4" type="Sprite2D" parent="sprites"]
+position = Vector2(-129.5, 0)
+texture = SubResource("AtlasTexture_0hk28")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-32, 0)
+shape = SubResource("RectangleShape2D_mcim7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

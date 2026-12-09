@@ -1,0 +1,70 @@
+[gd_scene load_steps=6 format=3 uid="uid://c4kvn5fp24nvn"]
+
+[ext_resource type="FontFile" uid="uid://c168e2sqmjdt5" path="res://Assets/Fonts/Pixelify_Sans/PixelifySans-Regular.ttf" id="1_e0onf"]
+[ext_resource type="Script" uid="uid://bmr42c5mu16hp" path="res://Scripts/hud.gd" id="1_t1xeu"]
+[ext_resource type="Texture2D" uid="uid://bvmrabmps3f2w" path="res://Assets/GUI/Keyboard/Action Buttons/SPACE.png" id="2_fccik"]
+[ext_resource type="Texture2D" uid="uid://bgngf4bb65ay4" path="res://Assets/GUI/Keyboard/Action Buttons/Del 2.png" id="3_bjfho"]
+[ext_resource type="Texture2D" uid="uid://bbw0lsok3oxu" path="res://Assets/GUI/Keyboard/Movements/WASD.png" id="4_6fbih"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_t1xeu")
+
+[node name="MissionText" type="RichTextLabel" parent="."]
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 330.0
+offset_bottom = 47.0
+theme_override_colors/default_color = Color(1, 0.98039216, 0.654902, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.09019608, 0.24705882, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("1_e0onf")
+text = "This is your mission. "
+scroll_active = false
+
+[node name="Interact" type="RichTextLabel" parent="."]
+offset_left = 416.0
+offset_top = 318.0
+offset_right = 638.0
+offset_bottom = 358.0
+theme_override_colors/default_color = Color(1, 0.98039216, 0.654902, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.09019608, 0.24705882, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("1_e0onf")
+text = "Press                       to Interact"
+
+[node name="Space" type="Sprite2D" parent="Interact"]
+position = Vector2(80, 10)
+scale = Vector2(0.10167914, 0.10167912)
+texture = ExtResource("2_fccik")
+
+[node name="Skip" type="RichTextLabel" parent="."]
+offset_left = 495.0
+offset_top = 1.0
+offset_right = 639.0
+offset_bottom = 41.0
+theme_override_colors/default_color = Color(1, 0.98039216, 0.654902, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.09019608, 0.24705882, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("1_e0onf")
+text = "Hold            to Skip"
+
+[node name="Backspace" type="Sprite2D" parent="Skip"]
+position = Vector2(49, 10.000001)
+scale = Vector2(0.10167914, 0.10167912)
+texture = ExtResource("3_bjfho")
+
+[node name="Move" type="RichTextLabel" parent="."]
+offset_left = 10.0
+offset_top = 310.0
+offset_right = 178.0
+offset_bottom = 350.0
+theme_override_colors/default_color = Color(1, 0.98039216, 0.654902, 1)
+theme_override_colors/font_outline_color = Color(0.11764706, 0.09019608, 0.24705882, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("1_e0onf")
+text = "Use               to Move"
+
+[node name="WASD" type="Sprite2D" parent="Move"]
+position = Vector2(49, 17)
+scale = Vector2(0.10167914, 0.10167912)
+texture = ExtResource("4_6fbih")

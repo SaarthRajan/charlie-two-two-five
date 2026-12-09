@@ -1,0 +1,14 @@
+~ arrested
+do play_animation("arrested")
+Cop: You have the right to remain silent. 
+Cop: Anything you say can and will be used against you in the court of law. 
+=> partner
+
+~ partner
+[b][wave]FLUSH![/wave][/b]
+do AudioManager.play_sfx(AudioManager.DOOR_SFX)
+do play_animation("partner")
+Partner: [speed=0.6]Police: 1, [wait=0.7]Shawarma: 0. 
+Partner: So... What'd I miss?
+Cop: Uhh.
+=> END

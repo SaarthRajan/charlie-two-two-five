@@ -1,0 +1,13 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+addons/
+Assets/
+icon.svg
+*.import
+Themes/
+export_presets.cfg
+Sounds/
+Screenshots/
+

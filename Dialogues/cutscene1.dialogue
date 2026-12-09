@@ -1,0 +1,33 @@
+~ copcar
+do play_animation("copcar")
+Radio: [static...] [wait=1][speed=0.6]Dispatch for Charlie two-two-five
+- Respond => radio_response
+- Do not Respond
+	Radio: Dispatch for Charlie two-two-five. [wait=0.7][b]Do you copy?[/b]
+	- Respond => radio_response 
+	- Do not Respond
+		Partner: Better answer it before they turn us into [wave]meter maids[/wave].
+		- Respond => radio_response 
+
+~ radio_response
+do play_animation("coffee")
+Cop: Charlie two-two-five. 
+Radio: [b][speed=0.5]Bomb threat, Union Station.[/b]
+Cop: Charlie two-two-five to Dispatch, [wait=0.4]show us on scene. 
+=> subway_entrance
+
+~ subway_entrance
+do play_animation("subway_entrance")
+Partner: I can’t believe these [b]prank calls[/b]. It sucks that we [wave]legally[/wave] have to check this tip.
+Cop: The anonymous tipline gives us more headaches than it solves cases.
+Partner: [b][shake]AARGH![/shake][/b]
+Cop: What happened?!
+Partner: Nothing, [speed=0.7]the [wave]shawarma[/wave] I ate didn’t sit right with me. [wait=1][speed=1.0][b]I NEED A WASHROOM![/b]
+=> subway_train
+
+~ subway_train
+do play_animation("subway_train")
+Cop: That’s fine, [wait=1]I’ll go ask around. [wait=0.3][speed=0.7]It sounds like the [b]shawarma case[/b] is [wave]way more deadly[/wave] than the train case.
+
+=> END
+

@@ -1,0 +1,121 @@
+~ npc_1_one
+Cop: Hi, we received a tip, did you see anything suspicious here?
+NPC 1: Yeah I did. 
+Cop: What?
+NPC 1: A cop interrogating the good people of this city. 
+=> END
+
+~ npc_1_two
+NPC 1: Can't a man just wait for a train without being bugged. 
+=> END
+
+~ npc_1_three
+NPC 1: You thrive on our taxes, and this is what you do. 
+=> END
+
+~ npc_2_one
+NPC 2: Good Evening Officer, how can I help you today. 
+if talked_to_npc_1:
+	Cop: Wow, NPC 1 ought to learn some manners from ya. 
+Cop: Have you seen anything suspicious today? We are following up on an anonymous tip. 
+NPC 2: Let me think about it. Come back after talking to everyone else, I'll let you know if I think of something. 
+=> END
+
+~ npc_2_two
+NPC 2: Done already, make sure you get everyone's statements. 
+=> END
+
+~ npc_2_three
+NPC 2: I did remember someone in a black hoodie placing their hand inside a trash can. 
+NPC 2: Like dude, disgusting, like can you not?
+set can_find_key = true
+=> END
+
+~ npc_3_one
+Cop: Good Evening Sir, have you...
+NPC 3: I ain't no snitch. 
+=> END
+
+~ npc_3_two
+NPC 3: I got nothing to say. 
+=> END
+
+~ npc_3_three
+NPC 3: Even if I did see something, why would I tell you. 
+NPC 3: Unless you have an arrest warrant, piss off. 
+=> END
+
+~ npc_4_one
+NPC 4: I heard someone talking about planting a package on train. Is that code for ***?
+Cop: Ma'am are you drunk?
+NPC 4: ... [wait=0.5][wave]No?[/wave]
+=> END
+
+~ npc_4_two
+NPC 4: That mustache makes you look like Omniman. 
+Cop: Who?
+NPC 4: I am Omni-ing it... I am Omni-ing it so [wave]good[/wave]
+Cop: What the hell?
+=> END
+
+~ npc_4_three
+NPC 4: Why are those koalas fighting a kangaroo?
+Cop: Ma'am, you are drunk. 
+NPC 4: Am not!
+Cop: You are! Can I get you some water. 
+NPC 4: If it has vodka in it... hehehehehe
+Cop: ...
+=> END
+
+~ npc_5_one
+NPC 5: I overheard someone call in a bomb threat. 
+NPC 5: I was about to dial 9-1-1, when I saw you. 
+NPC 5: I couldn't see their face, but I think they had brown hair
+=> END
+
+~ npc_5_two
+Cop: Let me know if you remember anything else. Okay?
+NPC 5: Will do. But, its a prank call right? 
+NPC 5: Just kids being funny. 
+NPC 5: Nothing will happen. 
+NPC 5: Right? RIGHT??
+Cop: Sir, calm down. We are investigating it. It is likely a prank call. 
+NPC 5: We? Its just you dude. Are you slow? We're doomed. 
+Cop: What did you just say?
+NPC 5: I'm sorry, I'm not good with stress. I didn't mean it. 
+Cop: By "we" I meant my partner... Who is... facing another battle right now. 
+NPC 5: Sorry, I need some space, or I'm gonna crash out. 
+=> END
+
+~ npc_5_three
+NPC 5: I told you I need space!
+Cop: Sorry, let me know if you need anything. 
+=> END
+
+~ trash_bin
+if not can_find_key:
+	Cop: Seems like normal garbage, better talk to the witnesses first. 
+	=> END
+elif has_key:
+	Cop: I already got the key from here. Something in the train might be worth investigating. 
+	=> END
+else:
+	Cop: Wait, what's this?
+	Cop: There's a key duct taped to the roof!
+	set has_key = true
+	[wave][b]You Have Equipped a Key. [/b][/wave]
+	do arrive_train()
+	Cop: Might be worth checking out the train 
+	=> END
+
+~ train_box
+Cop: Wait, what's this box at the bottom of the train. 
+- Investigate further
+	Cop: This box seems a bit newer for the train. 
+	Cop: Is that a keyhole on it?
+	- Use Key to open the box
+		do go_to_cutscene_2()
+	- Let it be
+		=> END
+- Step Back
+	=> END

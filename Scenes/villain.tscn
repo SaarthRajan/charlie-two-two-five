@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://dimrp8uju5n42"]
+
+[ext_resource type="Texture2D" uid="uid://c6pvpmwup2igf" path="res://Assets/Characters/Villain.png" id="1_f31mc"]
+[ext_resource type="Script" uid="uid://dhaaggju633q1" path="res://Scripts/villain.gd" id="1_rta4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rta4c"]
+atlas = ExtResource("1_f31mc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b38yn"]
+atlas = ExtResource("1_f31mc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_na8ok"]
+atlas = ExtResource("1_f31mc")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7iyb"]
+atlas = ExtResource("1_f31mc")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3bpm"]
+atlas = ExtResource("1_f31mc")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mcvu2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rta4c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b38yn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_na8ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7iyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3bpm")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rta4c"]
+size = Vector2(18, 30)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f31mc"]
+radius = 34.0147
+
+[node name="Villain" type="CharacterBody2D"]
+script = ExtResource("1_rta4c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_mcvu2")
+animation = &"idle"
+frame_progress = 0.49503946
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_rta4c")
+
+[node name="InteractionZone" type="Area2D" parent="."]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone"]
+position = Vector2(-2, 1)
+shape = SubResource("CircleShape2D_f31mc")
+
+[connection signal="body_entered" from="InteractionZone" to="." method="_on_interaction_zone_body_entered"]
+[connection signal="body_exited" from="InteractionZone" to="." method="_on_interaction_zone_body_exited"]

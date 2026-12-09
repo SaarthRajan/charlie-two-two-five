@@ -1,0 +1,17 @@
+~ timer
+do play_animation("timer")
+Cop: Phew, that was close. 
+=> reveal
+
+~ reveal
+do play_animation("reveal")
+do AudioManager.play_sfx(AudioManager.CLANG_SFX)
+[b][wave]CLANG![/wave][/b]
+Cop: Who goes there?
+Cop: Black Hoodie? 
+=> run
+
+~ run
+do play_animation("run")
+Cop: Hey! [wait=0.7]Stop right there!
+=> END
